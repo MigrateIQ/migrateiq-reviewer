@@ -1,0 +1,8 @@
+# Copy this file to .dev.vars and fill in real values. .dev.vars is git-ignored.
+# Never commit real secrets.
+WEBHOOK_SECRET=
+APP_ID=
+# PRIVATE_KEY: the App's .pem on one line with literal \n between lines.
+# Generate the line with the PowerShell command in the README (never paste keys into chat).
+# Optional: DEBUG_FILES=1 logs reviewable file names.
+PRIVATE_KEY=
