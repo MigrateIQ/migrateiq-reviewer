@@ -7,6 +7,16 @@ export interface Env {
   APP_ID?: string;
   /** GitHub App private key, PEM text (PKCS#1 or PKCS#8). */
   PRIVATE_KEY?: string;
+  /** Groq API key (Worker secret). Tried first when set. */
+  GROQ_API_KEY?: string;
+  /** Groq model name override. */
+  GROQ_MODEL?: string;
+  /** Google AI Studio API key for Gemini (Worker secret). */
+  GEMINI_API_KEY?: string;
+  /** Gemini model name override. */
+  GEMINI_MODEL?: string;
+  /** Cap on patch characters sent to the model. */
+  MAX_DIFF_CHARS?: string;
   /** Set to "1" to include reviewable file names in logs. Off by default. */
   DEBUG_FILES?: string;
 }
