@@ -17,6 +17,12 @@ export interface Env {
   GEMINI_API_KEY?: string;
   /** Gemini model name override. */
   GEMINI_MODEL?: string;
+  /** OpenRouter API key (Worker secret). */
+  OPENROUTER_API_KEY?: string;
+  /** OpenRouter model name override. */
+  OPENROUTER_MODEL?: string;
+  /** Comma-separated provider names in fallback order, for example "gemini,groq". Default: groq,gemini,openrouter. */
+  PROVIDER_ORDER?: string;
   /** Cap on patch characters sent to the model. */
   MAX_DIFF_CHARS?: string;
   /** Set to "1" to include reviewable file names in logs. Off by default. */

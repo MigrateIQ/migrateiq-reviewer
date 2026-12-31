@@ -3,6 +3,7 @@ import { splitFiles } from "./diff/filter";
 import { createAppJwt, getInstallationToken } from "./github/auth";
 import { listPullFiles } from "./github/pulls";
 import { getPullMeta, postReview } from "./github/reviews";
+import { configuredProviders } from "./providers/registry";
 import type { Env } from "./types";
 import type { Decision } from "./webhook/triggers";
  
@@ -45,7 +46,7 @@ export async function handleReview(env: Env, decision: ReviewDecision): Promise<
       }),
     );
  
-    if (!env.GROQ_API_KEY && !env.GEMINI_API_KEY) {
+    if (configuredProviders(env).length === 0) {
       console.log(JSON.stringify({ stage: "ai", skipped: "no AI provider key is set" }));
       return false;
     }
