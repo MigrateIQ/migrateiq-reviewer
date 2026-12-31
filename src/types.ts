@@ -1,4 +1,6 @@
 export interface Env {
+  /** Optional KV namespace used to ignore redelivered webhooks. No binding means no dedupe. */
+  DEDUPE?: KVNamespace;
   /** Shared secret configured in the GitHub App webhook settings. */
   WEBHOOK_SECRET: string;
   /** Login of the bot user that appears in the Reviewers list. */

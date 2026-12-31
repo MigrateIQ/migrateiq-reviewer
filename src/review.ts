@@ -12,12 +12,15 @@ export type ReviewDecision = Extract<Decision, { action: "review" }>;
  * Authenticate as the App, read the PR's changed files, ask the AI provider for a
  * review and post it as a comment-only review. Without a provider key it stops after
  * the file summary. Never log diffs, tokens, keys or model output.
+ *
+ * Resolves true when the work is finished (review posted, or nothing to review) and
+ * false when it failed or could not run, so the caller can let a redelivery retry.
  */
-export async function handleReview(env: Env, decision: ReviewDecision): Promise<void> {
+export async function handleReview(env: Env, decision: ReviewDecision): Promise<boolean> {
   try {
     if (!env.APP_ID || !env.PRIVATE_KEY) {
       console.error(JSON.stringify({ stage: "review", error: "APP_ID or PRIVATE_KEY is not set" }));
-      return;
+      return false;
     }
  
     const jwt = await createAppJwt(env.APP_ID, env.PRIVATE_KEY);
@@ -44,11 +47,11 @@ export async function handleReview(env: Env, decision: ReviewDecision): Promise<
  
     if (!env.GROQ_API_KEY && !env.GEMINI_API_KEY) {
       console.log(JSON.stringify({ stage: "ai", skipped: "no AI provider key is set" }));
-      return;
+      return false;
     }
     if (reviewable.length === 0) {
       console.log(JSON.stringify({ stage: "ai", skipped: "no reviewable files" }));
-      return;
+      return true;
     }
  
     const meta = await getPullMeta(token, decision.owner, decision.repo, decision.pullNumber);
@@ -78,6 +81,7 @@ export async function handleReview(env: Env, decision: ReviewDecision): Promise<
         omittedFiles: bundle.omitted.length,
       }),
     );
+    return true;
   } catch (error) {
     console.error(
       JSON.stringify({
@@ -85,5 +89,6 @@ export async function handleReview(env: Env, decision: ReviewDecision): Promise<
         error: error instanceof Error ? error.message : "unknown error",
       }),
     );
+    return false;
   }
 }
